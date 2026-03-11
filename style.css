@@ -1,0 +1,234 @@
+/*
+Theme Name:  Kamna WooCommerce Store
+Theme URI:   https://github.com/Kamna230/woocommerce-store
+Author:      Kamna Singh
+Author URI:  https://github.com/Kamna230
+Description: A clean WooCommerce store theme with custom PHP hooks, filters,
+             and templates. Built to demonstrate WooCommerce development skills.
+Version:     1.0.0
+License:     GNU General Public License v2 or later
+Text Domain: kamna-store
+Tags: woocommerce, e-commerce, custom-theme, responsive, shop
+*/
+
+/* ============================================================
+   VARIABLES & RESET
+   ============================================================ */
+:root {
+    --primary:    #2d6a4f;
+    --primary-dk: #1b4332;
+    --accent:     #ff6b35;
+    --bg:         #f8f9fa;
+    --white:      #ffffff;
+    --text:       #212529;
+    --text-muted: #6c757d;
+    --border:     #dee2e6;
+    --radius:     8px;
+    --shadow:     0 2px 12px rgba(0,0,0,0.08);
+    --transition: 0.25s ease;
+    --max-width:  1280px;
+    --font:       'Inter', 'Segoe UI', sans-serif;
+    --font-head:  'Poppins', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; }
+img  { max-width: 100%; height: auto; display: block; }
+a    { color: var(--primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--accent); }
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.3; color: var(--text); }
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+p  { color: var(--text-muted); margin-bottom: 1rem; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+.section   { padding: 4rem 0; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+    position: sticky; top: 0; z-index: 200;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+.site-header .container {
+    display: flex; align-items: center;
+    justify-content: space-between; height: 65px;
+}
+.site-logo { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+.site-logo:hover { color: var(--primary); }
+
+.main-nav ul  { display: flex; gap: 1.5rem; align-items: center; }
+.main-nav a   { color: var(--text); font-weight: 500; font-size: 0.9rem; }
+.main-nav a:hover { color: var(--primary); }
+
+/* Cart icon in nav */
+.cart-link {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: var(--primary); color: var(--white);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 600;
+    transition: background var(--transition);
+}
+.cart-link:hover { background: var(--primary-dk); color: var(--white); }
+.cart-count {
+    background: var(--accent); color: var(--white);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 0.7rem; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 700;
+}
+
+/* ============================================================
+   HERO / BANNER
+   ============================================================ */
+.store-hero {
+    background: linear-gradient(135deg, var(--primary-dk), var(--primary));
+    color: var(--white); text-align: center;
+    padding: 5rem 1.5rem;
+}
+.store-hero h1 { color: var(--white); margin-bottom: 1rem; }
+.store-hero p  { color: rgba(255,255,255,0.85); font-size: 1.15rem; margin-bottom: 2rem; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.6rem; border-radius: var(--radius);
+    font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    border: 2px solid transparent; transition: all var(--transition);
+}
+.btn--primary { background: var(--primary); color: var(--white); border-color: var(--primary); }
+.btn--primary:hover { background: var(--primary-dk); border-color: var(--primary-dk); color: var(--white); }
+.btn--outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn--outline:hover { background: var(--primary); color: var(--white); }
+.btn--accent  { background: var(--accent); color: var(--white); border-color: var(--accent); }
+.btn--accent:hover { opacity: 0.9; color: var(--white); }
+
+/* ============================================================
+   PRODUCT GRID
+   ============================================================ */
+.products-section { padding: 3rem 0; }
+.products-section h2 { margin-bottom: 1.5rem; }
+
+/* WooCommerce product grid overrides */
+ul.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 0 !important; padding: 0 !important;
+    list-style: none !important;
+}
+
+ul.products li.product {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow var(--transition), transform var(--transition);
+    text-align: left;
+}
+ul.products li.product:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+ul.products li.product img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+ul.products li.product .woocommerce-loop-product__title {
+    font-size: 1rem; font-weight: 600; padding: 1rem 1rem 0.25rem;
+    color: var(--text); font-family: var(--font);
+}
+
+ul.products li.product .price {
+    display: block; padding: 0 1rem; font-size: 1.1rem;
+    font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;
+}
+ul.products li.product .price del { color: var(--text-muted); font-weight: 400; font-size: 0.9rem; }
+
+ul.products li.product .button,
+ul.products li.product .add_to_cart_button {
+    display: block; margin: 0 1rem 1rem;
+    background: var(--primary); color: var(--white);
+    border: none; border-radius: var(--radius);
+    padding: 0.6rem 1rem; font-weight: 600; font-size: 0.875rem;
+    cursor: pointer; text-align: center;
+    transition: background var(--transition);
+}
+ul.products li.product .button:hover { background: var(--primary-dk); color: var(--white); }
+
+/* Sale badge */
+ul.products li.product .onsale {
+    background: var(--accent); color: var(--white);
+    padding: 0.25rem 0.75rem; border-radius: 4px;
+    font-size: 0.75rem; font-weight: 700;
+    position: absolute; top: 0.75rem; left: 0.75rem; z-index: 1;
+}
+
+@media (max-width: 900px) { ul.products { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { ul.products { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   CART & CHECKOUT NOTICES
+   ============================================================ */
+.free-shipping-notice {
+    background: #d4edda; color: #155724;
+    border: 1px solid #c3e6cb; border-radius: var(--radius);
+    padding: 0.75rem 1.25rem; margin-bottom: 1.5rem;
+    font-weight: 500; font-size: 0.9rem;
+}
+.free-shipping-notice--qualified { background: #d1ecf1; color: #0c5460; border-color: #bee5eb; }
+
+.checkout-message {
+    background: #fff3cd; color: #856404;
+    border: 1px solid #ffc107; border-radius: var(--radius);
+    padding: 0.75rem 1.25rem; margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   SINGLE PRODUCT
+   ============================================================ */
+.product-tech { font-size: 0.875rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 0.75rem; }
+
+/* ============================================================
+   CATEGORY TILES
+   ============================================================ */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 1.5rem;
+}
+.category-tile {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: all var(--transition); text-align: center;
+}
+.category-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--primary); }
+.category-tile img   { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.category-tile__name { padding: 0.75rem; font-weight: 600; color: var(--text); font-size: 0.95rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+    background: var(--primary-dk); color: rgba(255,255,255,0.7);
+    text-align: center; padding: 2rem 0; font-size: 0.875rem; margin-top: 4rem;
+}
+.site-footer a { color: var(--accent); }
+
+/* ============================================================
+   WOOCOMMERCE RESET
+   ============================================================ */
+.woo-content { min-height: 60vh; }
+.woocommerce-notices-wrapper { margin-bottom: 1rem; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
