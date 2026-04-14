@@ -81,8 +81,8 @@ add_action( 'wp_enqueue_scripts', 'kamna_store_enqueue_assets' );
 /**
  * Remove default WooCommerce breadcrumbs (we use our own).
  */
-add_filter( 'woocommerce_before_main_content', 'kamna_woo_wrapper_start', 10 );
-add_filter( 'woocommerce_after_main_content',  'kamna_woo_wrapper_end',   10 );
+add_action( 'woocommerce_before_main_content', 'kamna_woo_wrapper_start', 10 );
+add_action( 'woocommerce_after_main_content',  'kamna_woo_wrapper_end',   10 );
 
 function kamna_woo_wrapper_start() {
     echo '<section class="woo-content section"><div class="container">';
